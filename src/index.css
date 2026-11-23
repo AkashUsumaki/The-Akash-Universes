@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: #020207;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+}
+
+canvas {
+  outline: none;
+  touch-action: none;
+}
+
+::selection {
+  background: rgba(124, 58, 237, 0.4);
+  color: #fff;
+}
+
+@keyframes labelIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.planet-label {
+  font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow:
+    0 0 12px rgba(124, 58, 237, 0.9),
+    0 0 24px rgba(14, 165, 233, 0.6);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid rgba(103, 232, 249, 0.7);
+  outline-offset: 3px;
+}
+
+/* holographic card with subtle animated border sheen */
+.holo-card {
+  background: rgba(6, 6, 15, 0.55);
+  border-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  position: relative;
+  overflow: hidden;
+}
+
+.holo-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(124, 58, 237, 0.06) 50%,
+    rgba(14, 165, 233, 0.05) 55%,
+    transparent 65%
+  );
+  background-size: 250% 100%;
+  animation: holoSheen 9s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes holoSheen {
+  0%, 60% { background-position: 130% 0; }
+  100% { background-position: -30% 0; }
+}
+
+/* social icon hover */
+.social-icon {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s, color 0.3s, box-shadow 0.3s;
+}
+
+.social-icon:hover {
+  transform: translateY(-3px) scale(1.08);
+  border-color: rgba(124, 58, 237, 0.6);
+  color: #c4b5fd;
+  box-shadow: 0 0 18px rgba(124, 58, 237, 0.35), 0 0 36px rgba(14, 165, 233, 0.15);
+}
+
+/* button light sweep */
+.btn-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sweep::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.14) 50%, transparent 58%);
+  background-size: 250% 100%;
+  background-position: 130% 0;
+  transition: background-position 0.9s ease;
+  pointer-events: none;
+}
+
+.btn-sweep:hover::after {
+  background-position: -30% 0;
+}
+
+.btn-sweep:active {
+  transform: scale(0.98) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .planet-label {
+    animation: none !important;
+  }
+  .holo-card::before {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
